@@ -1,2 +1,5 @@
-# six-bot
-A Discord bot with basic features such as chat commands, reminders, dice rolls, and Twitch notifications when the VTwenty members go live.
+<h1 align="center">
+    ꒰ა Six ໒꒱
+</h1>
+
+Roll dice, set up reminders, and get notified when your favorite VTubers go live!

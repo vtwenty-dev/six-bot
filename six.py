@@ -19,6 +19,44 @@ class MyClient(discord.Client):
 intents = discord.Intents.default()
 intents.message_content = True
 
+bot = commands.Bot(command_prefix='!', intents=intents)
+
+# region Dice Commands
+
+@bot.command(='d4')
+async def _d4(ctx):
+    pass
+
+@bot.command(='d6')
+async def _d6(ctx):
+    pass
+
+@bot.command(='d8')
+async def _d8(ctx):
+    pass
+
+@bot.command(='d10')
+async def _d10(ctx):
+    pass
+
+@bot.command(='d%')
+async def _dpercentile(ctx):
+    pass
+
+@bot.command(='d12')
+async def _d12(ctx):
+    pass
+
+@bot.command(='d20')
+async def _d20(ctx):
+    pass
+
+# endregion
+
+@bot.command(='remindme')
+async def _remindme(ctx, name: str = "", timeframe):
+    pass
+
 client = MyClient(intents=intents)
 client.run(api_key)
 

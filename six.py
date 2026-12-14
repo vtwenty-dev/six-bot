@@ -2,6 +2,8 @@
 
 import discord
 import os
+import random
+from discord.ext import commands
 from dotenv import load_dotenv
 
 # Load .env variables into venv
@@ -21,40 +23,23 @@ intents.message_content = True
 
 bot = commands.Bot(command_prefix='!', intents=intents)
 
-# region Dice Commands
+@bot.command()
+async def test(ctx):
+    await ctx.send(f'{ctx.author.mention} has run the test command.')
 
-@bot.command(='d4')
-async def _d4(ctx):
-    pass
+@bot.command()
+async def roll(ctx, dice):
+    dice = dice[1:]    # Remove the d
+    result = 0
+    if d == '%':
+        result += random.randint(0, 9) * 10
+    result += random.randint(1, dice)
+    await ctx.send('You have rolled a dice')
+    #await ctx.send(f'{ctx.author.mention} has rolled a {result}!')
 
-@bot.command(='d6')
-async def _d6(ctx):
-    pass
 
-@bot.command(='d8')
-async def _d8(ctx):
-    pass
-
-@bot.command(='d10')
-async def _d10(ctx):
-    pass
-
-@bot.command(='d%')
-async def _dpercentile(ctx):
-    pass
-
-@bot.command(='d12')
-async def _d12(ctx):
-    pass
-
-@bot.command(='d20')
-async def _d20(ctx):
-    pass
-
-# endregion
-
-@bot.command(='remindme')
-async def _remindme(ctx, name: str = "", timeframe):
+@bot.command()
+async def remindme(ctx, name, timeframe):
     pass
 
 client = MyClient(intents=intents)
